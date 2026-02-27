@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وبسایت آموزشی بازی‌محور پایه چهارم</title>
+<style>
+    body { font-family: Tahoma, sans-serif; background-color: #f0f8ff; margin:0; padding:0; direction: rtl;}
+    header { background-color:#4CAF50; color:white; padding:20px; text-align:center;}
+    nav { background-color:#2e8b57; overflow:hidden;}
+    nav a { float:right; display:block; color:white; padding:14px 20px; text-decoration:none; transition:0.3s;}
+    nav a:hover { background-color:#3cb371;}
+    main { padding:20px;}
+    section { margin-bottom:30px; background-color:#fff; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.2); padding:15px;}
+    h2 { color:#4CAF50; margin-top:0;}
+    .cards { display:flex; flex-wrap:wrap; gap:15px; justify-content:space-around;}
+    .card { background-color:#e6f2ff; border-radius:10px; padding:15px; width:250px; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s;}
+    .card:hover { transform:translateY(-10px); box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+    .card img { max-width:100%; border-radius:10px; margin-bottom:10px;}
+    .btn { background-color:#4CAF50; color:white; padding:8px 12px; border:none; border-radius:5px; cursor:pointer; margin-top:5px; transition:0.3s;}
+    .btn:hover { background-color:#45a049;}
+    footer { background-color:#2e8b57; color:white; text-align:center; padding:15px 10px;}
+    .quiz, .game { margin-top:15px; text-align:right;}
+    .quiz button, .game button { margin:5px 0; width:100%;}
+    .quiz-result, .game-result { font-weight:bold; margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>وبسایت آموزشی بازی‌محور پایه چهارم</h1>
+    <p>یادگیری سرگرم‌کننده با بازی و کوییز!</p>
+</header>
+
+<nav>
+    <a href="#science-game">علوم</a>
+    <a href="#math-game">ریاضی</a>
+    <a href="#persian">فارسی</a>
+</nav>
+
+<main>
+
+<!-- فارسی -->
+<section id="persian">
+    <h2>فارسی</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://via.placeholder.com/200x120?text=حروف" alt="فارسی">
+            <div class="lesson">
+                <div class="lesson-title">درس 1: آموزش حروف</div>
+                <div class="lesson-content">با حروف فارسی و روش صحیح نوشتن آنها آشنا شوید.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- بازی ریاضی -->
+<section id="math-game">
+    <h2>بازی ریاضی</h2>
+    <div class="card">
+        <div class="lesson">
+            <div class="lesson-title">جمع و تفریق تعاملی</div>
+            <div class="lesson-content">عدد درست را انتخاب کنید و امتیاز جمع کنید!</div>
+            <div class="game" id="math-game-container">
+                <p id="math-question">برای شروع بازی روی شروع کلیک کنید.</p>
+                <button class="btn" onclick="nextMathQuestion()">شروع</button>
+                <div id="math-buttons"></div>
+                <div class="game-result" id="math-score"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- بازی علوم -->
+<section id="science-game">
+    <h2>بازی علوم</h2>
+    <div class="card">
+        <div class="lesson">
+            <div class="lesson-title">حیوان و زیستگاه</div>
+            <div class="lesson-content">محیط زندگی حیوان درست را انتخاب کنید و امتیاز بگیرید!</div>
+            <div class="game" id="science-game-container">
+                <p id="science-question">برای شروع بازی روی شروع کلیک کنید.</p>
+                <button class="btn" onclick="nextScienceQuestion()">شروع</button>
+                <div id="science-buttons"></div>
+                <div class="game-result" id="science-score"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>تمامی حقوق این وبسایت محفوظ است © 2026</p>
+</footer>
+
+<script>
+// داده‌های بازی ریاضی
+const mathQuestions = [
+    {q:"5 + 7 = ?", options:[11,12,13], answer:12},
+    {q:"9 - 4 = ?", options:[5,6,4], answer:5},
+    {q:"6 + 8 = ?", options:[13,14,15], answer:14}
+];
+let mathScore = 0;
+let mathIndex = 0;
+
+function nextMathQuestion(){
+    if(mathIndex >= mathQuestions.length){
+        document.getElementById('math-question').innerText = "بازی تمام شد! امتیاز شما: " + mathScore;
+        document.getElementById('math-buttons').innerHTML = '';
+        return;
+    }
+    const q = mathQuestions[mathIndex];
+    document.getElementById('math-question').innerText = q.q;
+    const buttonsDiv = document.getElementById('math-buttons');
+    buttonsDiv.innerHTML = '';
+    q.options.forEach(opt=>{
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.innerText = opt;
+        btn.onclick = ()=>{
+            if(opt === q.answer) mathScore++;
+            mathIndex++;
+            nextMathQuestion();
+            document.getElementById('math-score').innerText = "امتیاز: " + mathScore;
+        };
+        buttonsDiv.appendChild(btn);
+    });
+}
+
+// داده‌های بازی علوم
+const scienceQuestions = [
+    {q:"شیر کجا زندگی می‌کند؟", options:["جنگل","بیابان","دریا"], answer:"جنگل"},
+    {q:"پنگوئن کجا زندگی می‌کند؟", options:["قطب","بیابان","جنگل"], answer:"قطب"},
+    {q:"فیل کجا زندگی می‌کند؟", options:["جنگل","بیابان","دریا"], answer:"جنگل"}
+];
+let scienceScore = 0;
+let scienceIndex = 0;
+
+function nextScienceQuestion(){
+    if(scienceIndex >= scienceQuestions.length){
+        document.getElementById('science-question').innerText = "بازی تمام شد! امتیاز شما: " + scienceScore;
+        document.getElementById('science-buttons').innerHTML = '';
+        return;
+    }
+    const q = scienceQuestions[scienceIndex];
+    document.getElementById('science-question').innerText = q.q;
+    const buttonsDiv = document.getElementById('science-buttons');
+    buttonsDiv.innerHTML = '';
+    q.options.forEach(opt=>{
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.innerText = opt;
+        btn.onclick = ()=>{
+            if(opt === q.answer) scienceScore++;
+            scienceIndex++;
+            nextScienceQuestion();
+            document.getElementById('science-score').innerText = "امتیاز: " + scienceScore;
+        };
+        buttonsDiv.appendChild(btn);
+    });
+}
+</script>
+
+</body>
+</html>
